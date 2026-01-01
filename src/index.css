@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply font-sans;
+    }
+}
+
+/* Custom Scrollbar from original CSS */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Custom Utilities mimicking the original styled components */
+@layer components {
+    .glass-panel {
+        @apply bg-white/95 backdrop-blur-xl border border-white/50 shadow-sm;
+    }
+
+    .toolbar-dock {
+        @apply bg-white/95 border-t border-slate-200;
+        box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .manipulative {
+        @apply absolute select-none cursor-move z-30 drop-shadow-md touch-none;
+    }
+
+    .screen-shade {
+        @apply bg-gradient-to-t from-slate-600 via-slate-700 to-slate-800 w-full absolute bottom-0 left-0 z-40 shadow-xl;
+    }
+
+    .page-canvas {
+        @apply bg-white shadow-sm;
+    }
+}
